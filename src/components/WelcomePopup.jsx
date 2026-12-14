@@ -2,13 +2,31 @@ import { useEffect, useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { X, Clock, MapPin, ShieldCheck } from "lucide-react";
 
-export default function WelcomePopup({ onBookClick }) {
+const WELCOME_SEEN_KEY = "babu_dental_welcome_seen";
+
+export default function WelcomePopup({ onBookClick, canOpen = true }) {
   const [open, setOpen] = useState(false);
 
   useEffect(() => {
-    const timer = setTimeout(() => setOpen(true), 800);
+    if (!canOpen) return;
+    if (sessionStorage.getItem(WELCOME_SEEN_KEY)) return;
+
+    const timer = setTimeout(() => {
+      sessionStorage.setItem(WELCOME_SEEN_KEY, "1");
+      setOpen(true);
+    }, 350);
+
     return () => clearTimeout(timer);
-  }, []);
+  }, [canOpen]);
+
+  useEffect(() => {
+    if (!open) return;
+    const handleKeyDown = (e) => {
+      if (e.key === "Escape") setOpen(false);
+    };
+    window.addEventListener("keydown", handleKeyDown);
+    return () => window.removeEventListener("keydown", handleKeyDown);
+  }, [open]);
 
   const handleBook = () => {
     setOpen(false);

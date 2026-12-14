@@ -196,9 +196,9 @@ export default function FooterSection({ onSelectTreatment, onOpenLegal }) {
             </div>
           </div>
 
-          {/* Bottom Bar: Copyright & Social Pills */}
-          <div className="mt-5 flex flex-col items-start justify-between gap-3 border-t border-slate-900/5 pt-4 sm:mt-7 sm:flex-row sm:items-center sm:gap-4 sm:pt-5">
-            <p className="text-[11px] font-medium tracking-wide text-[#374151]">
+          {/* Bottom Bar: Copyright, Tekloria Credit & Social Pills */}
+          <div className="mt-5 flex flex-col items-center justify-between gap-4 border-t border-slate-900/5 pt-4 sm:mt-7 sm:flex-row sm:pt-5">
+            <p className="text-center text-[11px] font-medium tracking-wide text-[#374151] sm:text-left">
               © {CURRENT_YEAR}.{" "}
               <strong className="font-bold text-[#111827]">
                 Babu Dental Clinic
@@ -206,7 +206,24 @@ export default function FooterSection({ onSelectTreatment, onOpenLegal }) {
               . ALL RIGHTS RESERVED
             </p>
 
-            <div className="flex flex-wrap items-center gap-3">
+            <div className="flex items-center gap-2.5 text-[11px] font-medium text-[#374151]">
+              <span>Designed &amp; Developed By</span>
+              <a
+                href="https://www.tekloria.in"
+                target="_blank"
+                rel="noreferrer"
+                aria-label="Tekloria"
+                className="inline-flex items-center rounded-full bg-[#111827] px-2.5 py-1 shadow-xs transition-transform hover:scale-105"
+              >
+                <img
+                  src="/images/tekloria-logo.png"
+                  alt="Tekloria"
+                  className="h-3.5 w-auto object-contain sm:h-4"
+                />
+              </a>
+            </div>
+
+            <div className="flex flex-wrap items-center justify-center gap-3 sm:justify-end">
               {SOCIALS.map((social) => (
                 <motion.a
                   key={social.name}

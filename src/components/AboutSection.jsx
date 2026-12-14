@@ -23,10 +23,13 @@ const VISION_SLIDES = [
 ];
 
 const PHOTOS = {
-  clinicBright: "/images/about-clinic-bright.webp",
-  smilingPatientYoung: "/images/about-patient-young.webp",
-  smilingPatientSenior: "/images/about-patient-senior.webp",
-  clinicSuite: "/images/about-clinic-suite.webp",
+  col1Top: "/images/about-clinic-bright.webp",
+  col1Bottom: "/images/about-patient-senior.webp",
+  col2Tall: "/images/about-patient-young.webp",
+  col3Center: "/images/about-consultation-suite.webp",
+  col4Tall: "/images/about-clinic-suite.webp",
+  col5Top: "/images/about-patient-young.webp",
+  col5Bottom: "/images/about-clinic-bright.webp",
 };
 
 export default function AboutSection() {
@@ -125,152 +128,115 @@ export default function AboutSection() {
           </motion.div>
         </div>
 
-        {/* Asymmetric Bento Photo Grid */}
-        <div className="mt-4 grid grid-cols-1 gap-3 sm:mt-6 sm:gap-6 lg:mt-8 lg:grid-cols-12 lg:gap-7">
-          {/* Left Column */}
-          <div className="flex flex-col gap-3 sm:gap-6 lg:col-span-6">
-            {/* Top-Left Wide Clinic Card */}
+        {/* 5-Column Staggered Gallery Grid (Images Only) */}
+        <div className="mt-5 grid grid-cols-2 items-end gap-2.5 sm:mt-8 sm:gap-4 lg:mt-10 lg:grid-cols-5 lg:gap-5">
+            {/* Column 1: Tall Top + Short Bottom */}
+            <div className="flex flex-col gap-2.5 sm:gap-4 lg:gap-5">
+              <motion.div
+                initial={{ opacity: 0, y: 24 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true, amount: 0.2 }}
+                transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
+                className="group relative h-[150px] overflow-hidden rounded-xl bg-slate-100 shadow-sm sm:h-[240px] sm:rounded-2xl lg:h-[290px]"
+              >
+                <img
+                  src={PHOTOS.col1Top}
+                  alt="Babu Dental Clinic bright reception and interior"
+                  className="h-full w-full object-cover transition-transform duration-700 ease-out group-hover:scale-105"
+                />
+              </motion.div>
+
+              <motion.div
+                initial={{ opacity: 0, y: 24 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true, amount: 0.2 }}
+                transition={{ duration: 0.6, delay: 0.08, ease: [0.22, 1, 0.36, 1] }}
+                className="group relative h-[90px] overflow-hidden rounded-xl bg-slate-100 shadow-sm sm:h-[135px] sm:rounded-2xl lg:h-[155px]"
+              >
+                <img
+                  src={PHOTOS.col1Bottom}
+                  alt="Smiling patient at Babu Dental Clinic"
+                  className="h-full w-full object-cover object-top transition-transform duration-700 ease-out group-hover:scale-105"
+                />
+              </motion.div>
+            </div>
+
+            {/* Column 2: Single Tall Card */}
             <motion.div
               initial={{ opacity: 0, y: 28 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true, amount: 0.2 }}
-              transition={{ duration: 0.65, ease: [0.22, 1, 0.36, 1] }}
-              className="group relative h-[115px] overflow-hidden rounded-xl bg-slate-100 shadow-sm sm:h-[245px]"
+              transition={{ duration: 0.65, delay: 0.1, ease: [0.22, 1, 0.36, 1] }}
+              className="group relative h-[250px] overflow-hidden rounded-xl bg-slate-100 shadow-sm sm:h-[391px] sm:rounded-2xl lg:h-[390px]"
             >
               <img
-                src={PHOTOS.clinicBright}
-                alt="Modern bright dental clinic interior"
-                className="h-full w-full object-cover transition-transform duration-700 ease-out group-hover:scale-105"
+                src={PHOTOS.col2Tall}
+                alt="Happy patient with a healthy smile"
+                className="h-full w-full object-cover object-top transition-transform duration-700 ease-out group-hover:scale-105"
               />
-              <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-slate-900/10 to-transparent" />
             </motion.div>
 
-            {/* Bottom-Left Sub-Row: Pill Tags + Senior Patient Portrait */}
-            <div className="grid grid-cols-12 items-start gap-4">
-              {/* Left Gutter with Blue & Vertical Peach Pills */}
-              <div className="col-span-4 flex h-full flex-col items-end justify-between py-2 sm:col-span-4">
-                <motion.span
-                  initial={{ opacity: 0, scale: 0.9 }}
-                  whileInView={{ opacity: 1, scale: 1 }}
-                  viewport={{ once: true }}
-                  whileHover={{ y: -2, scale: 1.04 }}
-                  transition={{ duration: 0.45 }}
-                  className="inline-flex items-center justify-center rounded-full bg-[#DCEEFF] px-3 py-1.5 text-[11px] font-medium whitespace-nowrap text-[#1E3A8A] shadow-xs sm:px-5 sm:py-2.5 sm:text-[13px]"
-                >
-                  Dental Care
-                </motion.span>
+            {/* Column 3: Centered Feature Card */}
+            <motion.div
+              initial={{ opacity: 0, y: 24 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true, amount: 0.2 }}
+              transition={{ duration: 0.65, delay: 0.15, ease: [0.22, 1, 0.36, 1] }}
+              className="group relative col-span-2 h-[170px] self-center overflow-hidden rounded-xl bg-slate-100 shadow-sm sm:h-[240px] sm:rounded-2xl lg:col-span-1 lg:h-[295px]"
+            >
+              <img
+                src={PHOTOS.col3Center}
+                alt="Babu Dental Clinic modern consultation suite"
+                className="h-full w-full object-cover transition-transform duration-700 ease-out group-hover:scale-105"
+              />
+            </motion.div>
 
-                <motion.div
-                  initial={{ opacity: 0, x: -12 }}
-                  whileInView={{ opacity: 1, x: 0 }}
-                  viewport={{ once: true }}
-                  whileHover={{ x: -3 }}
-                  transition={{ duration: 0.45, delay: 0.1 }}
-                  className="mt-4 flex items-center justify-end sm:mt-16"
-                >
-                  <span
-                    style={{ writingMode: "vertical-rl" }}
-                    className="rotate-180 rounded-full bg-[#D8F3EC] px-2 py-3 text-[10px] font-medium tracking-wide whitespace-nowrap text-[#0F4C42] shadow-xs sm:px-2.5 sm:py-5 sm:text-[13px]"
-                  >
-                    Dental Treatments
-                  </span>
-                </motion.div>
-              </div>
-
-              {/* Portrait Card */}
-              <motion.div
-                initial={{ opacity: 0, y: 28 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true, amount: 0.2 }}
-                transition={{
-                  duration: 0.65,
-                  delay: 0.1,
-                  ease: [0.22, 1, 0.36, 1],
-                }}
-                className="group relative col-span-8 h-[140px] overflow-hidden rounded-xl bg-slate-100 shadow-sm sm:h-[320px]"
-              >
-                <img
-                  src={PHOTOS.smilingPatientSenior}
-                  alt="Smiling dental patient in clinic chair"
-                  className="h-full w-full object-cover object-top transition-transform duration-700 ease-out group-hover:scale-105"
-                />
-              </motion.div>
-            </div>
-          </div>
-
-          {/* Right Column */}
-          <div className="flex flex-col gap-3 sm:gap-6 lg:col-span-6">
-            {/* Top-Right Sub-Row: Young Patient Portrait + Vertical Dentures Pill */}
-            <div className="flex items-start gap-3 sm:gap-4">
-              <motion.div
-                initial={{ opacity: 0, y: 28 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true, amount: 0.2 }}
-                transition={{
-                  duration: 0.65,
-                  delay: 0.15,
-                  ease: [0.22, 1, 0.36, 1],
-                }}
-                className="group relative h-[140px] flex-1 overflow-hidden rounded-xl bg-slate-100 shadow-sm sm:h-[325px]"
-              >
-                <img
-                  src={PHOTOS.smilingPatientYoung}
-                  alt="Happy patient with bright healthy smile"
-                  className="h-full w-full object-cover object-top transition-transform duration-700 ease-out group-hover:scale-105"
-                />
-              </motion.div>
-
-              {/* Right Gutter: Vertical Dentures Pill + Teeth Alignment Pill */}
-              <div className="flex h-[140px] flex-col items-start justify-between py-1 sm:h-[325px] sm:py-2">
-                <motion.div
-                  initial={{ opacity: 0, x: 12 }}
-                  whileInView={{ opacity: 1, x: 0 }}
-                  viewport={{ once: true }}
-                  whileHover={{ x: 3 }}
-                  transition={{ duration: 0.45, delay: 0.15 }}
-                >
-                  <span
-                    style={{ writingMode: "vertical-rl" }}
-                    className="rotate-180 rounded-full bg-[#D8F3EC] px-2 py-3 text-[10px] font-medium tracking-wide whitespace-nowrap text-[#0F4C42] shadow-xs sm:px-2.5 sm:py-5 sm:text-[13px]"
-                  >
-                    Dentures
-                  </span>
-                </motion.div>
-
-                <motion.span
-                  initial={{ opacity: 0, scale: 0.9 }}
-                  whileInView={{ opacity: 1, scale: 1 }}
-                  viewport={{ once: true }}
-                  whileHover={{ y: -2, scale: 1.04 }}
-                  transition={{ duration: 0.45, delay: 0.2 }}
-                  className="inline-flex items-center justify-center rounded-full bg-[#DCEEFF] px-3 py-1.5 text-[11px] font-medium whitespace-nowrap text-[#1E3A8A] shadow-xs sm:px-5 sm:py-2.5 sm:text-[13px]"
-                >
-                  Teeth Alignment
-                </motion.span>
-              </div>
-            </div>
-
-            {/* Bottom-Right Wide Treatment Suite Card */}
+            {/* Column 4: Single Tall Card */}
             <motion.div
               initial={{ opacity: 0, y: 28 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true, amount: 0.2 }}
-              transition={{
-                duration: 0.65,
-                delay: 0.2,
-                ease: [0.22, 1, 0.36, 1],
-              }}
-              className="group relative h-[115px] overflow-hidden rounded-xl bg-slate-100 shadow-sm sm:h-[240px]"
+              transition={{ duration: 0.65, delay: 0.2, ease: [0.22, 1, 0.36, 1] }}
+              className="group relative h-[250px] overflow-hidden rounded-xl bg-slate-100 shadow-sm sm:h-[391px] sm:rounded-2xl lg:h-[390px]"
             >
               <img
-                src={PHOTOS.clinicSuite}
+                src={PHOTOS.col4Tall}
                 alt="Modern dental treatment suite"
                 className="h-full w-full object-cover transition-transform duration-700 ease-out group-hover:scale-105"
               />
-              <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-slate-900/10 to-transparent" />
             </motion.div>
+
+            {/* Column 5: Tall Top + Short Bottom */}
+            <div className="flex flex-col gap-2.5 sm:gap-4 lg:gap-5">
+              <motion.div
+                initial={{ opacity: 0, y: 24 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true, amount: 0.2 }}
+                transition={{ duration: 0.6, delay: 0.22, ease: [0.22, 1, 0.36, 1] }}
+                className="group relative h-[150px] overflow-hidden rounded-xl bg-slate-100 shadow-sm sm:h-[240px] sm:rounded-2xl lg:h-[290px]"
+              >
+                <img
+                  src={PHOTOS.col5Top}
+                  alt="Patient smile care at Babu Dental Clinic"
+                  className="h-full w-full object-cover object-top transition-transform duration-700 ease-out group-hover:scale-105"
+                />
+              </motion.div>
+
+              <motion.div
+                initial={{ opacity: 0, y: 24 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true, amount: 0.2 }}
+                transition={{ duration: 0.6, delay: 0.26, ease: [0.22, 1, 0.36, 1] }}
+                className="group relative h-[90px] overflow-hidden rounded-xl bg-slate-100 shadow-sm sm:h-[135px] sm:rounded-2xl lg:h-[155px]"
+              >
+                <img
+                  src={PHOTOS.col5Bottom}
+                  alt="Babu Dental Clinic interior"
+                  className="h-full w-full object-cover transition-transform duration-700 ease-out group-hover:scale-105"
+                />
+              </motion.div>
+            </div>
           </div>
-        </div>
       </div>
     </section>
   );

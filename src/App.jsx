@@ -1,6 +1,6 @@
-import { lazy, Suspense, useEffect, useState } from "react";
+import { useEffect, useState } from "react";
 import { Routes, Route, useLocation } from "react-router-dom";
-import { AnimatePresence, motion } from "framer-motion";
+import { motion } from "framer-motion";
 import Navbar from "./components/Navbar";
 import FooterSection from "./components/FooterSection";
 import BookingModal from "./components/BookingModal";
@@ -8,14 +8,14 @@ import LegalModal from "./components/LegalModal";
 import WhatsAppButton from "./components/WhatsAppButton";
 import CookieConsent from "./components/CookieConsent";
 import WelcomePopup from "./components/WelcomePopup";
+import Preloader from "./components/Preloader";
 import { ToastProvider } from "./components/ToastContext";
 import HomePage from "./pages/HomePage";
-
-const AboutPage = lazy(() => import("./pages/AboutPage"));
-const TreatmentsPage = lazy(() => import("./pages/TreatmentsPage"));
-const ClinicsPage = lazy(() => import("./pages/ClinicsPage"));
-const ContactPage = lazy(() => import("./pages/ContactPage"));
-const BookAppointmentPage = lazy(() => import("./pages/BookAppointmentPage"));
+import AboutPage from "./pages/AboutPage";
+import TreatmentsPage from "./pages/TreatmentsPage";
+import ClinicsPage from "./pages/ClinicsPage";
+import ContactPage from "./pages/ContactPage";
+import BookAppointmentPage from "./pages/BookAppointmentPage";
 
 function ScrollToTop() {
   const { pathname, hash } = useLocation();
@@ -28,7 +28,7 @@ function ScrollToTop() {
         return;
       }
     }
-    window.scrollTo({ top: 0, behavior: "smooth" });
+    window.scrollTo(0, 0);
   }, [pathname, hash]);
 
   return null;
@@ -38,42 +38,38 @@ function AnimatedRoutes({ openBooking }) {
   const location = useLocation();
 
   return (
-    <AnimatePresence mode="wait">
-      <motion.div
-        key={location.pathname}
-        initial={{ opacity: 0, y: 12 }}
-        animate={{ opacity: 1, y: 0 }}
-        exit={{ opacity: 0, y: -8 }}
-        transition={{ duration: 0.25, ease: [0.22, 1, 0.36, 1] }}
-      >
-        <Suspense fallback={<div className="min-h-[60vh]" />}>
-          <Routes location={location}>
-            <Route path="/" element={<HomePage onBookClick={openBooking} />} />
-            <Route
-              path="/about"
-              element={<AboutPage onBookClick={openBooking} />}
-            />
-            <Route
-              path="/treatments"
-              element={<TreatmentsPage onBookClick={openBooking} />}
-            />
-            <Route
-              path="/clinics"
-              element={<ClinicsPage onBookClick={openBooking} />}
-            />
-            <Route
-              path="/contact"
-              element={<ContactPage onBookClick={openBooking} />}
-            />
-            <Route path="/book-appointment" element={<BookAppointmentPage />} />
-          </Routes>
-        </Suspense>
-      </motion.div>
-    </AnimatePresence>
+    <motion.div
+      key={location.pathname}
+      initial={{ opacity: 0 }}
+      animate={{ opacity: 1 }}
+      transition={{ duration: 0.22, ease: "easeOut" }}
+    >
+      <Routes location={location}>
+        <Route path="/" element={<HomePage onBookClick={openBooking} />} />
+        <Route
+          path="/about"
+          element={<AboutPage onBookClick={openBooking} />}
+        />
+        <Route
+          path="/treatments"
+          element={<TreatmentsPage onBookClick={openBooking} />}
+        />
+        <Route
+          path="/clinics"
+          element={<ClinicsPage onBookClick={openBooking} />}
+        />
+        <Route
+          path="/contact"
+          element={<ContactPage onBookClick={openBooking} />}
+        />
+        <Route path="/book-appointment" element={<BookAppointmentPage />} />
+      </Routes>
+    </motion.div>
   );
 }
 
 export default function App() {
+  const [preloaderDone, setPreloaderDone] = useState(false);
   const [bookingOpen, setBookingOpen] = useState(false);
   const [legalModal, setLegalModal] = useState(null);
   const [selectedTreatment, setSelectedTreatment] = useState(
@@ -87,10 +83,11 @@ export default function App() {
 
   return (
     <ToastProvider>
+      <Preloader onComplete={() => setPreloaderDone(true)} />
       <div className="min-h-screen bg-white text-slate-900">
         <ScrollToTop />
         <Navbar onBookClick={() => openBooking()} />
-        <main>
+        <main className="min-h-[80vh]">
           <AnimatedRoutes openBooking={openBooking} />
         </main>
         <FooterSection
@@ -109,7 +106,10 @@ export default function App() {
         />
         <WhatsAppButton />
         <CookieConsent />
-        <WelcomePopup onBookClick={() => openBooking()} />
+        <WelcomePopup
+          canOpen={preloaderDone}
+          onBookClick={() => openBooking()}
+        />
       </div>
     </ToastProvider>
   );
