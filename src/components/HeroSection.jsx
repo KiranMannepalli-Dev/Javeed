@@ -1,12 +1,5 @@
 import { motion } from "framer-motion";
 import HeroToothVisual from "./HeroToothVisual";
-import AnimatedCounter from "./AnimatedCounter";
-
-const HERO_STATS = [
-  { value: 150, suffix: "+", padZero: false, label: "Expert Dentists" },
-  { value: 20, suffix: "+", padZero: false, label: "Dental Clinics across UK" },
-  { value: 3, suffix: "+", padZero: true, label: "Countries presence" },
-];
 
 const MARQUEE_ITEMS = [
   "Braces",
@@ -34,13 +27,13 @@ export default function HeroSection({ onBookClick }) {
               transition={{ duration: 0.7, ease: [0.22, 1, 0.36, 1] }}
               className="font-display w-full origin-bottom scale-y-[1.45] text-center text-[12.2cqw] leading-[0.86] font-extrabold tracking-[0.01em] whitespace-nowrap uppercase select-none"
             >
-              <span className="bg-gradient-to-r from-[#BFDBFE] via-[#60A5FA] to-[#2563EB] bg-clip-text text-transparent">
+              <span className="bg-gradient-to-r from-[#2563EB] via-[#2563EB] to-[#1D4ED8] bg-clip-text text-transparent">
                 EVERY SMILE MATTERS
               </span>
             </motion.h1>
           </div>
 
-          {/* 3-Column Hero Content (sits in front of the headline) */}
+          {/* 2-Column Hero Content (sits in front of the headline) */}
           <div className="relative z-20 mt-2 grid grid-cols-1 items-end gap-4 sm:mt-4 sm:gap-8 lg:-mt-12 xl:-mt-16 lg:grid-cols-12 lg:gap-4">
             {/* Left Column: Intro Card, Hours & CTA */}
             <motion.div
@@ -51,7 +44,7 @@ export default function HeroSection({ onBookClick }) {
                 delay: 0.25,
                 ease: [0.22, 1, 0.36, 1],
               }}
-              className="order-2 relative z-10 flex flex-col items-start lg:order-1 lg:col-span-4 lg:pb-14"
+              className="order-2 relative z-10 flex flex-col items-start pb-6 sm:pb-8 lg:order-1 lg:col-span-5 lg:pb-14"
             >
               {/* Frosted White Info Pill */}
               <motion.div
@@ -90,43 +83,10 @@ export default function HeroSection({ onBookClick }) {
               </motion.button>
             </motion.div>
 
-            {/* Center Column: Friendly Dentist Visual */}
-            <div className="order-1 relative z-20 flex justify-center self-end lg:order-2 lg:col-span-5">
+            {/* Right Column: Friendly Dentist Visual */}
+            <div className="order-1 relative z-20 flex justify-center self-end lg:order-2 lg:col-span-7">
               <HeroToothVisual />
             </div>
-
-            {/* Right Column: Animated Stats */}
-            <motion.div
-              initial={{ opacity: 0, x: 28 }}
-              animate={{ opacity: 1, x: 0 }}
-              transition={{
-                duration: 0.7,
-                delay: 0.35,
-                ease: [0.22, 1, 0.36, 1],
-              }}
-              className="order-3 grid grid-cols-3 gap-3 pb-4 sm:gap-4 sm:pb-6 lg:col-span-3 lg:flex lg:flex-col lg:items-start lg:gap-8 lg:pl-8 lg:pb-14"
-            >
-              {HERO_STATS.map((stat, idx) => (
-                <motion.div
-                  key={stat.label}
-                  initial={{ opacity: 0, y: 16 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  transition={{ duration: 0.5, delay: 0.4 + idx * 0.12 }}
-                  className="flex flex-col"
-                >
-                  <span className="text-2xl font-bold tracking-tight text-[#DF4D1B] sm:text-[34px]">
-                    <AnimatedCounter
-                      to={stat.value}
-                      suffix={stat.suffix}
-                      padZero={stat.padZero}
-                    />
-                  </span>
-                  <span className="mt-0.5 text-[11px] font-medium text-[#374151] sm:text-[13px]">
-                    {stat.label}
-                  </span>
-                </motion.div>
-              ))}
-            </motion.div>
           </div>
         </div>
       </div>

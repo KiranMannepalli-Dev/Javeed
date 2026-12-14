@@ -188,7 +188,7 @@ export default function TreatmentsPage({ onBookClick }) {
               initial={{ opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.65, ease: [0.22, 1, 0.36, 1] }}
-              className="font-display bg-gradient-to-r from-[#60A5FA] via-[#2563EB] to-[#1E40AF] bg-clip-text text-[clamp(2.2rem,10vw,6.8rem)] leading-[0.92] font-extrabold tracking-[0.01em] text-transparent uppercase"
+              className="font-display bg-gradient-to-r from-[#2563EB] via-[#2563EB] to-[#1E40AF] bg-clip-text text-[clamp(2.2rem,10vw,6.8rem)] leading-[0.92] font-extrabold tracking-[0.01em] text-transparent uppercase"
             >
               OUR TREATMENTS
             </motion.h1>

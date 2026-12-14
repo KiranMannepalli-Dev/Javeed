@@ -4,6 +4,7 @@ import { AnimatePresence, motion } from "framer-motion";
 import Navbar from "./components/Navbar";
 import FooterSection from "./components/FooterSection";
 import BookingModal from "./components/BookingModal";
+import LegalModal from "./components/LegalModal";
 import WhatsAppButton from "./components/WhatsAppButton";
 import CookieConsent from "./components/CookieConsent";
 import WelcomePopup from "./components/WelcomePopup";
@@ -74,6 +75,7 @@ function AnimatedRoutes({ openBooking }) {
 
 export default function App() {
   const [bookingOpen, setBookingOpen] = useState(false);
+  const [legalModal, setLegalModal] = useState(null);
   const [selectedTreatment, setSelectedTreatment] = useState(
     "General Dental Checkup"
   );
@@ -91,12 +93,19 @@ export default function App() {
         <main>
           <AnimatedRoutes openBooking={openBooking} />
         </main>
-        <FooterSection onSelectTreatment={openBooking} />
+        <FooterSection
+          onSelectTreatment={openBooking}
+          onOpenLegal={setLegalModal}
+        />
         <BookingModal
           key={bookingOpen ? selectedTreatment : "closed"}
           isOpen={bookingOpen}
           onClose={() => setBookingOpen(false)}
           defaultTreatment={selectedTreatment}
+        />
+        <LegalModal
+          type={legalModal}
+          onClose={() => setLegalModal(null)}
         />
         <WhatsAppButton />
         <CookieConsent />

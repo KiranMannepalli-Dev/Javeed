@@ -68,7 +68,7 @@ export default function ContactPage({ onBookClick }) {
               initial={{ opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.65, ease: [0.22, 1, 0.36, 1] }}
-              className="font-display bg-gradient-to-r from-[#2DD4BF] via-[#0D9488] to-[#115E59] bg-clip-text text-[clamp(2.2rem,10vw,6.8rem)] leading-[0.92] font-extrabold tracking-[0.01em] text-transparent uppercase"
+              className="font-display bg-gradient-to-r from-[#0D9488] via-[#0D9488] to-[#115E59] bg-clip-text text-[clamp(2.2rem,10vw,6.8rem)] leading-[0.92] font-extrabold tracking-[0.01em] text-transparent uppercase"
             >
               CONTACT US
             </motion.h1>

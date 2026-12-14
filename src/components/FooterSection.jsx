@@ -3,27 +3,27 @@ import { motion } from "framer-motion";
 
 const FOOTER_THEMES = {
   "/": {
-    text: "from-[#BFDBFE] via-[#60A5FA] to-[#2563EB]",
+    text: "from-[#2563EB] via-[#2563EB] to-[#1D4ED8]",
     card: "from-[#D8ECFF] via-[#EDF6FF] to-[#FFFFFF]",
   },
   "/about": {
-    text: "from-[#2DD4BF] via-[#0D9488] to-[#0F766E]",
+    text: "from-[#0D9488] via-[#0D9488] to-[#0F766E]",
     card: "from-[#D8F3EC] via-[#ECF9F6] to-[#FFFFFF]",
   },
   "/treatments": {
-    text: "from-[#60A5FA] via-[#2563EB] to-[#1E40AF]",
+    text: "from-[#2563EB] via-[#2563EB] to-[#1E40AF]",
     card: "from-[#FAF7F0] via-[#FCFBF7] to-[#FFFFFF]",
   },
   "/clinics": {
-    text: "from-[#93C5FD] via-[#3B82F6] to-[#1D4ED8]",
+    text: "from-[#2563EB] via-[#2563EB] to-[#1D4ED8]",
     card: "from-[#D8ECFF] via-[#EDF6FF] to-[#FFFFFF]",
   },
   "/contact": {
-    text: "from-[#2DD4BF] via-[#0D9488] to-[#115E59]",
+    text: "from-[#0D9488] via-[#0D9488] to-[#115E59]",
     card: "from-[#D8F3EC] via-[#FAF7F0] to-[#FFFFFF]",
   },
   "/book-appointment": {
-    text: "from-[#60A5FA] via-[#2563EB] to-[#1D4ED8]",
+    text: "from-[#2563EB] via-[#2563EB] to-[#1D4ED8]",
     card: "from-[#FAF7F0] via-[#EDF6FF] to-[#FFFFFF]",
   },
 };
@@ -46,7 +46,8 @@ const OTHER_LINKS = [
   { label: "Our Treatments", to: "/treatments" },
   { label: "Our Clinics", to: "/clinics" },
   { label: "Contact us", to: "/contact" },
-  { label: "Privacy Policy", to: "/" },
+  { label: "Privacy & Policy", legal: "privacy" },
+  { label: "Terms & Conditions", legal: "terms" },
 ];
 
 const SOCIALS = [
@@ -62,7 +63,7 @@ const SOCIALS = [
   },
 ];
 
-export default function FooterSection({ onSelectTreatment }) {
+export default function FooterSection({ onSelectTreatment, onOpenLegal }) {
   const { pathname } = useLocation();
   const theme = FOOTER_THEMES[pathname] || FOOTER_THEMES["/"];
 
@@ -173,12 +174,22 @@ export default function FooterSection({ onSelectTreatment }) {
               <ul className="mt-2.5 space-y-1.5 text-xs text-[#374151] sm:mt-3 sm:space-y-2 sm:text-[13px]">
                 {OTHER_LINKS.map((link) => (
                   <li key={link.label}>
-                    <Link
-                      to={link.to}
-                      className="transition-colors hover:text-[#DF4D1B]"
-                    >
-                      {link.label}
-                    </Link>
+                    {link.legal ? (
+                      <button
+                        type="button"
+                        onClick={() => onOpenLegal?.(link.legal)}
+                        className="cursor-pointer text-left transition-colors hover:text-[#DF4D1B]"
+                      >
+                        {link.label}
+                      </button>
+                    ) : (
+                      <Link
+                        to={link.to}
+                        className="transition-colors hover:text-[#DF4D1B]"
+                      >
+                        {link.label}
+                      </Link>
+                    )}
                   </li>
                 ))}
               </ul>

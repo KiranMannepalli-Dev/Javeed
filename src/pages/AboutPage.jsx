@@ -63,7 +63,7 @@ export default function AboutPage({ onBookClick }) {
                 alt="BABU Dental Clinic"
                 className="h-10 w-10 shrink-0 object-contain sm:h-16 sm:w-16"
               />
-              <span className="bg-gradient-to-r from-[#2DD4BF] via-[#0D9488] to-[#0F766E] bg-clip-text text-transparent">
+              <span className="bg-gradient-to-r from-[#0D9488] via-[#0D9488] to-[#0F766E] bg-clip-text text-transparent">
                 ABOUT BABU DENTAL
               </span>
             </motion.h1>
