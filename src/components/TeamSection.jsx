@@ -26,6 +26,12 @@ const TEAM_MEMBERS = [
     role: "Periodontics & Implantology",
     image: "/Confident%20Dentist%20in%20Lab%20Coat.png",
   },
+  {
+    id: "samarasimha",
+    name: "P.SAMARASIMHA YADAV",
+    role: "Conservative Dentistry & Endodontics",
+    image: "/Smiling%20Doctor%20Portrait%20Cutout.png",
+  },
 ];
 
 export default function TeamSection() {
@@ -91,10 +97,10 @@ export default function TeamSection() {
       </div>
 
       {/* Doctor Spotlight Cards Track */}
-      <div className="mx-auto mt-3 max-w-[1440px] pl-5 sm:mt-8 sm:px-8 lg:px-12">
+      <div className="mt-3 w-full sm:mt-8">
         <div
           ref={trackRef}
-          className="flex snap-x snap-mandatory items-end gap-5 overflow-x-auto pt-16 pr-8 pb-2 [scrollbar-width:none] sm:gap-6 sm:pt-20 sm:pr-0 sm:pb-4 xl:justify-center [&::-webkit-scrollbar]:hidden"
+          className="flex snap-x snap-mandatory items-end gap-5 overflow-x-auto px-5 pt-16 pb-2 [scrollbar-width:none] sm:gap-6 sm:px-8 sm:pt-20 sm:pb-4 lg:px-12 [&::-webkit-scrollbar]:hidden"
         >
           {TEAM_MEMBERS.map((member, idx) => {
             const isActive = idx === activeIndex;
