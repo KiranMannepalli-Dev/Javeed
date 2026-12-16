@@ -59,7 +59,7 @@ const SOCIALS = [
   {
     name: "Instagram",
     short: "◎",
-    href: "https://www.instagram.com/babudentalclinic_kandukur/",
+    href: "https://www.instagram.com/babudentalclinic.kandukur/",
   },
 ];
 
