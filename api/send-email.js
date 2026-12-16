@@ -104,14 +104,61 @@ export async function sendResendEmail(data, apiKey) {
   return result;
 }
 
+const ALLOWED_ORIGINS = [
+  "https://www.babudental.in",
+  "https://babudental.in",
+  "http://localhost:5173",
+  "http://127.0.0.1:5173",
+];
+
+const ipHits = new Map();
+const IP_WINDOW_MS = 60 * 1000;
+const IP_MAX_HITS = 6;
+
+function isAllowedOrigin(req) {
+  const origin = req.headers?.origin || "";
+  if (!origin) return true;
+  if (ALLOWED_ORIGINS.includes(origin)) return true;
+  return origin.endsWith(".vercel.app");
+}
+
+function checkIpRateLimit(req) {
+  const forwarded = req.headers?.["x-forwarded-for"];
+  const ip =
+    (typeof forwarded === "string" ? forwarded.split(",")[0].trim() : "") ||
+    req.socket?.remoteAddress ||
+    "unknown";
+  const now = Date.now();
+  const recent = (ipHits.get(ip) || []).filter((ts) => now - ts < IP_WINDOW_MS);
+  if (recent.length >= IP_MAX_HITS) return false;
+  recent.push(now);
+  ipHits.set(ip, recent);
+  return true;
+}
+
 export default async function handler(req, res) {
   if (req.method !== "POST") {
     return res.status(405).json({ ok: false, error: "Method not allowed" });
   }
 
+  if (!isAllowedOrigin(req)) {
+    return res.status(403).json({ ok: false, error: "Origin blocked by firewall" });
+  }
+
+  if (!checkIpRateLimit(req)) {
+    return res.status(429).json({ ok: false, error: "Too many requests" });
+  }
+
   try {
-    const body =
-      typeof req.body === "string" ? JSON.parse(req.body) : req.body || {};
+    const raw =
+      typeof req.body === "string" ? req.body : JSON.stringify(req.body || {});
+    if (raw.length > 10000) {
+      return res.status(413).json({ ok: false, error: "Payload too large" });
+    }
+    const body = typeof req.body === "string" ? JSON.parse(req.body) : req.body || {};
+    if (body.website) {
+      return res.status(403).json({ ok: false, error: "Bot submission blocked" });
+    }
     const result = await sendResendEmail(body, process.env.RESEND_API_KEY);
     return res.status(200).json({ ok: true, id: result.id });
   } catch (err) {

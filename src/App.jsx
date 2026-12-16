@@ -16,6 +16,7 @@ import TreatmentsPage from "./pages/TreatmentsPage";
 import ClinicsPage from "./pages/ClinicsPage";
 import ContactPage from "./pages/ContactPage";
 import BookAppointmentPage from "./pages/BookAppointmentPage";
+import NotFoundPage from "./pages/NotFoundPage";
 
 const ROUTE_META = {
   "/": {
@@ -60,7 +61,11 @@ function ScrollToTop() {
   const { pathname, hash } = useLocation();
 
   useEffect(() => {
-    const meta = ROUTE_META[pathname] || ROUTE_META["/"];
+    const meta = ROUTE_META[pathname] || {
+      title: "404 — Page Not Found | BABU Dental Clinic, Kandukur",
+      description:
+        "The requested page could not be found. Visit BABU Dental Clinic in Kandukur, Andhra Pradesh or call +91 95155 48719.",
+    };
     document.title = meta.title;
     const descTag = document.querySelector('meta[name="description"]');
     if (descTag) {
@@ -119,6 +124,7 @@ function AnimatedRoutes({ openBooking }) {
           element={<ContactPage onBookClick={openBooking} />}
         />
         <Route path="/book-appointment" element={<BookAppointmentPage />} />
+        <Route path="*" element={<NotFoundPage onBookClick={openBooking} />} />
       </Routes>
     </motion.div>
   );

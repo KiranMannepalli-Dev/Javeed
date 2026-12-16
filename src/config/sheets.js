@@ -1,3 +1,5 @@
+import { runSecurityFirewall } from "../security/firewall.ts";
+
 /**
  * Google Sheets Apps Script Web App endpoint (optional).
  * Replace this URL with your deployed Google Apps Script Web App URL
@@ -7,15 +9,16 @@ export const GOOGLE_SHEETS_WEBAPP_URL =
   "https://script.google.com/macros/s/AKfycbwk84UqXeJlQzzIL2ud8bJyAT2QwMZNjrZI32QqNWW6SzQrLMHRbCn2yf7xwily8YLvRw/exec";
 
 /**
- * Submits form payloads (booking or enquiry) to Google Sheets Apps Script
- * (which saves to the Sheet and sends the single Resend confirmation email),
- * or falls back to /api/send-email when GOOGLE_SHEETS_WEBAPP_URL is unset.
+ * Runs the TypeScript security firewall, then submits sanitized form payloads
+ * to Google Sheets Apps Script (or falls back to /api/send-email).
  */
-export async function submitToGoogleSheets(payload) {
-  const body = JSON.stringify({
-    ...payload,
-    submittedAt: new Date().toISOString(),
-  });
+export async function submitToGoogleSheets(rawPayload) {
+  const verdict = runSecurityFirewall(rawPayload);
+  if (!verdict.allowed) {
+    return { ok: false, blocked: true, error: verdict.reason };
+  }
+
+  const body = JSON.stringify(verdict.payload);
 
   if (GOOGLE_SHEETS_WEBAPP_URL) {
     try {

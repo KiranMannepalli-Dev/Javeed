@@ -2,3 +2,4 @@ User-agent: *
 Allow: /
 
 Sitemap: https://www.babudental.in/sitemap.xml
+Sitemap: https://www.babudental.in/pages.xml
