@@ -67,6 +67,16 @@ function ScrollToTop() {
       descTag.setAttribute("content", meta.description);
     }
 
+    const pageUrl = `https://www.babudental.in${pathname === "/" ? "/" : pathname}`;
+    const canonicalTag = document.querySelector('link[rel="canonical"]');
+    if (canonicalTag) {
+      canonicalTag.setAttribute("href", pageUrl);
+    }
+    const ogUrlTag = document.querySelector('meta[property="og:url"]');
+    if (ogUrlTag) {
+      ogUrlTag.setAttribute("content", pageUrl);
+    }
+
     if (hash) {
       const target = document.querySelector(hash);
       if (target) {

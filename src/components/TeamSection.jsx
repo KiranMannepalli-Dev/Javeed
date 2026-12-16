@@ -9,16 +9,16 @@ const TEAM_MEMBERS = [
     image: "/Professional%20Dentist%20Portrait%20Cutout.png",
   },
   {
-    id: "amily",
-    name: "Dr. Amily",
-    role: "Orthodontist",
-    image: "/images/confident-smiling-dentist.png",
+    id: "afreen",
+    name: "Md.Afreen farhat",
+    role: "BDS",
+    image: "/Smiling%20Hijabi%20Dental%20Doctor%20Portrait.png",
   },
   {
-    id: "howard",
-    name: "Dr. Howard",
-    role: "Oral Pathologist",
-    image: "/images/confident-dentist.png",
+    id: "venkatesh",
+    name: "Dr. Nettem Venkatesh",
+    role: "Orthodontist",
+    image: "/Professional%20Orthodontist%20Portrait.png",
   },
 ];
 
