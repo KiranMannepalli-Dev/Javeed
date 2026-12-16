@@ -28,7 +28,7 @@ const TEAM_MEMBERS = [
   },
   {
     id: "samarasimha",
-    name: "P.SAMARASIMHA YADAV",
+    name: "Dr. Pinnika Samarasimha Yadav",
     role: "Conservative Dentistry & Endodontics",
     image: "/Smiling%20Doctor%20Portrait%20Cutout.png",
   },
