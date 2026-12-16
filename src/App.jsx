@@ -17,10 +17,56 @@ import ClinicsPage from "./pages/ClinicsPage";
 import ContactPage from "./pages/ContactPage";
 import BookAppointmentPage from "./pages/BookAppointmentPage";
 
+const ROUTE_META = {
+  "/": {
+    title:
+      "BABU Dental Clinic, Kandukur | Best Dentist & Dental Implants in Andhra Pradesh",
+    description:
+      "BABU Dental Clinic in Kandukur, Andhra Pradesh, led by Dr. Sk.Javeed (BDS, M.S Implantology Italy, FGCOI Europe, FAAD Germany). Painless dental implants, braces, clear aligners & root canal care.",
+  },
+  "/about": {
+    title:
+      "About Dr. Sk.Javeed & BABU Dental Clinic | Kandukur, Andhra Pradesh",
+    description:
+      "Meet Dr. Sk.Javeed (BDS, M.S Implantology Italy, FGCOI Europe, FAAD Germany) and explore BABU Dental Clinic's 7-step sterilization and digital 3D dentistry in Kandukur.",
+  },
+  "/treatments": {
+    title:
+      "Dental Treatments in Kandukur | Implants, Braces, Root Canal — BABU Dental",
+    description:
+      "Explore dental implants, braces, clear aligners, painless root canal treatment, teeth whitening, veneers, dentures & pediatric dentistry at BABU Dental Clinic, Kandukur.",
+  },
+  "/clinics": {
+    title:
+      "Our Clinic in Kandukur | Address, Map & Timings — BABU Dental Clinic",
+    description:
+      "Visit BABU Dental Clinic at 1st Floor, Suresh Complex, Pamur Bus Stand Rd, beside Reliance Smart Bazar, Kandukur, AP 523105. Open Mon–Sun. Call +91 95155 48719.",
+  },
+  "/contact": {
+    title:
+      "Contact BABU Dental Clinic, Kandukur | Phone, WhatsApp & Enquiry",
+    description:
+      "Contact BABU Dental Clinic in Kandukur, Andhra Pradesh. Call or WhatsApp +91 95155 48719 or send an online enquiry to Dr. Sk.Javeed's team.",
+  },
+  "/book-appointment": {
+    title:
+      "Book Dental Appointment in Kandukur | BABU Dental Clinic",
+    description:
+      "Book your dental consultation online at BABU Dental Clinic, Kandukur. Same-day & emergency slots available. Call +91 95155 48719.",
+  },
+};
+
 function ScrollToTop() {
   const { pathname, hash } = useLocation();
 
   useEffect(() => {
+    const meta = ROUTE_META[pathname] || ROUTE_META["/"];
+    document.title = meta.title;
+    const descTag = document.querySelector('meta[name="description"]');
+    if (descTag) {
+      descTag.setAttribute("content", meta.description);
+    }
+
     if (hash) {
       const target = document.querySelector(hash);
       if (target) {

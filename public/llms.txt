@@ -1,0 +1,36 @@
+# BABU Dental Clinic — Kandukur, Andhra Pradesh
+
+> Trusted multi-specialty dental clinic in Kandukur, Andhra Pradesh, India, led by Dr. Sk.Javeed (BDS, M.S Implantology (Italy), FGCOI (Europe), FAAD (Germany)).
+
+## Clinic Overview
+- **Name:** BABU Dental Clinic
+- **Chief Dentist & Implantologist:** Dr. Sk.Javeed — BDS, M.S Implantology (Italy), FGCOI (Europe), FAAD (Germany)
+- **Address:** 1st Floor, Suresh Complex, Pamur, Bus Stand Rd, beside Reliance Smart Bazar, Kandukur, Andhra Pradesh 523105, India
+- **Plus Code:** 6W62+QQ Kandukur, Andhra Pradesh
+- **Phone / WhatsApp:** +91 95155 48719
+- **Email:** babudentalclinicbydrjaveed@gmail.com
+- **Hours:** Monday – Saturday: 9:00 AM – 9:00 PM | Sunday: 9:00 AM – 2:00 PM
+
+## Dental Treatments Offered
+- Dental Implants (Italian & International Implantology protocols)
+- Braces & Clear Aligners (Invisalign & Orthodontics)
+- Root Canal Treatment (Painless Rotary Endodontics)
+- Teeth Whitening & Smile Makeovers (Porcelain Veneers)
+- Dentures, Crowns & Dental Bridges
+- Wisdom Tooth Extraction & Oral Surgery
+- Gum Treatment (Periodontics) & Teeth Cleaning
+- Pediatric (Kids) Dentistry
+
+## Accepted Health & Employee Schemes (Andhra Pradesh)
+- Dr. N.T.R. Vaidya Seva (EHS · WJHS)
+- APSRTC Employees, Family & Retirees
+- Police Personnel (Free Dental Treatment)
+- Electricity Dept. (APSPDCL · AP Transco)
+
+## Key Pages
+- `/` — Home, Treatments overview, Team, Reviews & Instant Appointment Booking
+- `/about` — Clinic story, sterilization standards & Dr. Sk.Javeed's profile
+- `/treatments` — Detailed dental treatment guide
+- `/clinics` — Kandukur clinic location, map & directions
+- `/book-appointment` — Online appointment booking
+- `/contact` — Direct contact & enquiry form
