@@ -2,30 +2,26 @@ import { motion } from "framer-motion";
 
 const SCHEME_CARDS = [
   {
-    logoUrl:
-      "https://play-lh.googleusercontent.com/GiU8R8_vmZPMAbnLkrk3hHqLN4KXBJ9fEtcMw5JrurgNY0ttDthReAlhtdQzk2B9vR7ZTpQ3YqBSeavIbFHDFJU=w240-h480-rw",
+    logoUrl: "/images/scheme-1.webp",
     title: "Dr. N.T.R. Vaidya Seva",
     bg: "bg-[#D8ECFF]",
     subtitle: "EHS · WJHS · Health Security",
   },
   {
-    logoUrl:
-      "https://en.wikipedia.org/wiki/Special:FilePath/Andhra_Pradesh_State_Road_Transport_Corporation_logo.png",
+    logoUrl: "/images/scheme-apsrtc.png",
     title: "APSRTC Employees",
     bg: "bg-[#FAF7F0]",
     subtitle: "Staff · Family · Retirees",
   },
   {
-    logoUrl:
-      "https://play-lh.googleusercontent.com/VP6j0o48NCkUcon8Lp1AAxTayzDf_FKIp4j6jmrfqv_2QyulociF4rNSoF8T7safLZgTj6BzkouyVFfP5xPMWqw",
+    logoUrl: "/images/scheme-3.webp",
     title: "Police Personnel",
     bg: "bg-[#D8F3EC]",
     subtitle: "FREE DENTAL TREATMENT",
     highlight: true,
   },
   {
-    logoUrl:
-      "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/37/Emblem_of_Andhra_Pradesh.svg/1280px-Emblem_of_Andhra_Pradesh.svg.png?utm_source=commons.wikimedia.org&utm_campaign=index&utm_content=thumbnail",
+    logoUrl: "/images/scheme-ap-emblem.png",
     title: "Electricity Dept.",
     bg: "bg-[#EDF6FF]",
     subtitle: "APSPDCL · AP Transco",

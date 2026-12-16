@@ -15,11 +15,21 @@ export default function HeroSection({ onBookClick }) {
     <section id="home" className="w-full pt-1">
       {/* Main Rounded Hero Card */}
       <div className="mx-auto max-w-[1380px] px-4 sm:px-6 lg:px-8">
-        <div className="relative flex flex-col justify-between overflow-hidden rounded-xl bg-gradient-to-r from-[#D8ECFF] via-[#EDF6FF] to-[#FFFFFF] px-4 pt-5 pb-0 sm:px-10 sm:pt-11 lg:min-h-[550px] lg:px-14 lg:pt-12 xl:min-h-[600px]">
+        <div className="relative flex flex-col justify-between overflow-hidden rounded-xl bg-gradient-to-r from-[#D8ECFF] via-[#EDF6FF] to-[#FFFFFF] px-4 pt-5 pb-0 sm:px-10 sm:pt-11 lg:h-[550px] lg:px-14 lg:pt-12 xl:h-[600px]">
           {/* Subtle decorative radial glow */}
-          <div className="pointer-events-none absolute -top-24 left-1/2 h-80 w-80 -translate-x-1/2 rounded-full bg-[#60A5FA]/15 blur-3xl" />
+          <div className="pointer-events-none absolute -top-24 left-1/2 h-80 w-80 -translate-x-1/2 rounded-full bg-[#60A5FA]/20 blur-3xl" />
 
-          {/* Giant Display Headline */}
+          {/* Mobile Full-Length Dentist Visual (touches bottom edge, in front of headline) */}
+          <div className="pointer-events-none absolute inset-x-0 bottom-0 z-20 flex justify-center lg:hidden">
+            <img
+              src="/Professional%20Dentist%20Portrait%20Cutout.png"
+              alt="Professional dentist portrait"
+              draggable={false}
+              className="h-[395px] w-auto object-contain object-bottom sm:h-[465px]"
+            />
+          </div>
+
+          {/* Giant Display Headline (behind PNG, at top of Hero section) */}
           <div className="@container relative z-10 w-full pt-4 sm:pt-7">
             <motion.h1
               initial={{ opacity: 0, y: 24 }}
@@ -33,8 +43,8 @@ export default function HeroSection({ onBookClick }) {
             </motion.h1>
           </div>
 
-          {/* 2-Column Hero Content (sits in front of the headline) */}
-          <div className="relative z-20 mt-2 grid grid-cols-1 items-end gap-4 sm:mt-4 sm:gap-8 lg:-mt-12 xl:-mt-16 lg:grid-cols-12 lg:gap-4">
+          {/* 2-Column Hero Content (sits in front of the headline & PNG) */}
+          <div className="relative z-30 mt-32 grid grid-cols-1 items-end gap-4 sm:mt-40 sm:gap-8 lg:z-20 lg:mt-0 lg:grid-cols-12 lg:gap-4">
             {/* Left Column: Intro Card, Hours & CTA */}
             <motion.div
               initial={{ opacity: 0, x: -28 }}
@@ -44,29 +54,29 @@ export default function HeroSection({ onBookClick }) {
                 delay: 0.25,
                 ease: [0.22, 1, 0.36, 1],
               }}
-              className="order-2 relative z-10 flex flex-col items-start pb-6 sm:pb-8 lg:order-1 lg:col-span-5 lg:pb-14"
+              className="order-2 relative z-10 flex flex-col items-start pb-5 sm:pb-8 lg:order-1 lg:col-span-5 lg:pb-10 xl:pb-12"
             >
               {/* Frosted White Info Pill */}
               <motion.div
                 whileHover={{ y: -3 }}
                 transition={{ duration: 0.25 }}
-                className="max-w-[310px] rounded-2xl border border-white/80 bg-white/85 px-4 py-3.5 shadow-[0_12px_32px_-8px_rgba(59,130,246,0.12)] backdrop-blur-md sm:px-6 sm:py-5"
+                className="max-w-[235px] rounded-2xl border border-white/80 bg-white/85 px-3.5 py-2.5 shadow-[0_12px_32px_-8px_rgba(59,130,246,0.12)] backdrop-blur-md sm:max-w-[310px] sm:px-6 sm:py-5"
               >
-                <p className="text-[12.5px] leading-[1.55] font-normal text-[#1F2937] sm:text-[14px] sm:leading-[1.6]">
+                <p className="text-[11.5px] leading-[1.45] font-normal text-[#1F2937] sm:text-[14px] sm:leading-[1.6]">
                   Our skilled dentists use advanced technology to offer complete
                   care in a comfortable and friendly environment.
                 </p>
               </motion.div>
 
               {/* Clinic Hours */}
-              <div className="mt-4 space-y-0.5 sm:mt-8 sm:space-y-1">
-                <p className="text-xs font-medium text-[#374151] sm:text-[14px]">
+              <div className="mt-3 space-y-0.5 rounded-xl bg-white/80 px-3 py-2 backdrop-blur-sm sm:mt-6 sm:space-y-1 lg:rounded-none lg:bg-transparent lg:p-0 lg:backdrop-blur-none">
+                <p className="text-[11px] font-medium text-[#374151] sm:text-[14px]">
                   We&apos;re Open
                 </p>
-                <p className="text-[13.5px] font-bold tracking-tight text-[#111827] sm:text-[15px]">
+                <p className="text-[12.5px] font-bold tracking-tight text-[#111827] sm:text-[15px]">
                   Mon – Sat: 9:00 AM – 9:00 PM
                 </p>
-                <p className="text-xs font-medium text-[#374151] sm:text-[13px]">
+                <p className="text-[11px] font-medium text-[#374151] sm:text-[13px]">
                   Sunday: 9:00 AM – 2:00 PM
                 </p>
               </div>
@@ -77,14 +87,16 @@ export default function HeroSection({ onBookClick }) {
                 onClick={onBookClick}
                 whileHover={{ scale: 1.03 }}
                 whileTap={{ scale: 0.97 }}
-                className="group mt-4 inline-flex cursor-pointer items-center gap-4 rounded-full bg-[#DF4D1B] px-6 py-3 text-xs font-semibold tracking-[0.04em] text-white shadow-[0_12px_26px_-6px_rgba(223,77,27,0.48)] transition-colors hover:bg-[#C94112] sm:mt-6 sm:px-7 sm:py-3.5 sm:text-[13px]"
+                className="group mt-3 inline-flex cursor-pointer items-center gap-4 rounded-full bg-[#DF4D1B] px-5 py-2.5 text-[11px] font-semibold tracking-[0.04em] text-white shadow-[0_12px_26px_-6px_rgba(223,77,27,0.48)] transition-colors hover:bg-[#C94112] sm:mt-5 sm:px-7 sm:py-3.5 sm:text-[13px]"
               >
                 <span>BOOK APPOINTMENT</span>
               </motion.button>
             </motion.div>
+          </div>
 
-            {/* Right Column: Friendly Dentist Visual */}
-            <div className="order-1 relative z-20 flex justify-center self-end lg:order-2 lg:col-span-7">
+          {/* Desktop Dentist Visual (anchored bottom-right so it never pushes the CTA down) */}
+          <div className="pointer-events-none relative z-20 hidden lg:block">
+            <div className="lg:absolute lg:right-6 lg:bottom-0 xl:right-12">
               <HeroToothVisual />
             </div>
           </div>

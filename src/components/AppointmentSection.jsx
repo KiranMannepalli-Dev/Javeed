@@ -2,11 +2,11 @@ import { useState } from "react";
 import { motion } from "framer-motion";
 import {
   Calendar,
-  ChevronDown,
   Clock,
   CheckCircle2,
   Loader2,
 } from "lucide-react";
+import CustomSelect from "./CustomSelect";
 import { submitToGoogleSheets } from "../config/sheets";
 import { useToast } from "../hooks/useToast";
 
@@ -109,13 +109,13 @@ export default function AppointmentSection() {
       </div>
 
       {/* Main Rounded Appointment Card */}
-      <div className="mx-auto mt-4 max-w-[1380px] px-5 sm:mt-8 sm:px-8 lg:px-12">
+      <div className="mx-auto mt-4 max-w-[1380px] px-5 sm:mt-8 lg:mt-20 sm:px-8 lg:px-12">
         <motion.div
           initial={{ opacity: 0, y: 28 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, amount: 0.2 }}
           transition={{ duration: 0.65, ease: [0.22, 1, 0.36, 1] }}
-          className="relative overflow-hidden rounded-xl bg-gradient-to-r from-[#FAF7F0] via-[#EBF7F4] to-[#FFFFFF] px-4 py-6 shadow-[0_12px_40px_-12px_rgba(15,23,42,0.06)] sm:px-12 sm:py-14 lg:px-16 lg:py-16"
+          className="relative overflow-visible rounded-xl bg-gradient-to-r from-[#FAF7F0] via-[#EBF7F4] to-[#FFFFFF] px-4 py-6 shadow-[0_12px_40px_-12px_rgba(15,23,42,0.06)] sm:px-12 sm:py-14 lg:px-16 lg:py-16"
         >
           <div className="grid grid-cols-1 items-end gap-8 lg:grid-cols-12 lg:gap-10">
             {/* Left Column: Booking Form */}
@@ -200,48 +200,24 @@ export default function AppointmentSection() {
                   </div>
 
                   {/* Row 3: Select Services */}
-                  <div className="relative">
-                    <select
-                      name="service"
-                      required
-                      value={form.service}
-                      onChange={handleChange}
-                      className={`w-full cursor-pointer appearance-none rounded-full bg-white px-4 py-3 pr-10 text-[11px] font-medium tracking-wide shadow-[0_2px_10px_rgba(0,0,0,0.02)] outline-none transition focus:ring-2 focus:ring-[#56ACF7]/40 sm:px-6 sm:py-4 sm:pr-12 sm:text-[13px] ${form.service ? "text-slate-800" : "text-[#9CA3AF]"
-                        }`}
-                    >
-                      <option value="" disabled>
-                        SELECT SERVICES
-                      </option>
-                      {SERVICES.map((s) => (
-                        <option key={s} value={s} className="text-slate-800">
-                          {s}
-                        </option>
-                      ))}
-                    </select>
-                    <ChevronDown className="pointer-events-none absolute top-1/2 right-5 h-4 w-4 -translate-y-1/2 text-[#9CA3AF]" />
-                  </div>
+                  <CustomSelect
+                    name="service"
+                    required
+                    value={form.service}
+                    onChange={handleChange}
+                    options={SERVICES}
+                    placeholder="SELECT SERVICES"
+                  />
 
                   {/* Row 4: Select Clinic */}
-                  <div className="relative">
-                    <select
-                      name="clinic"
-                      required
-                      value={form.clinic}
-                      onChange={handleChange}
-                      className={`w-full cursor-pointer appearance-none rounded-full bg-white px-4 py-3 pr-10 text-[11px] font-medium tracking-wide shadow-[0_2px_10px_rgba(0,0,0,0.02)] outline-none transition focus:ring-2 focus:ring-[#56ACF7]/40 sm:px-6 sm:py-4 sm:pr-12 sm:text-[13px] ${form.clinic ? "text-slate-800" : "text-[#9CA3AF]"
-                        }`}
-                    >
-                      <option value="" disabled>
-                        SELECT CLINIC
-                      </option>
-                      {CLINICS.map((c) => (
-                        <option key={c} value={c} className="text-slate-800">
-                          {c}
-                        </option>
-                      ))}
-                    </select>
-                    <ChevronDown className="pointer-events-none absolute top-1/2 right-5 h-4 w-4 -translate-y-1/2 text-[#9CA3AF]" />
-                  </div>
+                  <CustomSelect
+                    name="clinic"
+                    required
+                    value={form.clinic}
+                    onChange={handleChange}
+                    options={CLINICS}
+                    placeholder="SELECT CLINIC"
+                  />
 
                   {/* Row 5: Date & Time */}
                   <div className="grid grid-cols-2 gap-2.5 sm:gap-4">
@@ -259,32 +235,16 @@ export default function AppointmentSection() {
                       />
                     </div>
 
-                    <div className="relative flex items-center rounded-full bg-white px-3.5 py-2.5 shadow-[0_2px_10px_rgba(0,0,0,0.02)] focus-within:ring-2 focus-within:ring-[#56ACF7]/40 sm:px-5 sm:py-3.5">
-                      <Clock className="mr-2 h-3.5 w-3.5 shrink-0 text-[#9CA3AF] sm:mr-3 sm:h-4 sm:w-4" />
-                      <select
-                        name="time"
-                        required
-                        aria-label="Select Time"
-                        value={form.time}
-                        onChange={handleChange}
-                        className={`w-full cursor-pointer appearance-none bg-transparent pr-5 text-[11px] font-medium tracking-wide outline-none sm:pr-6 sm:text-[13px] ${form.time ? "text-slate-800" : "text-[#9CA3AF]"
-                          }`}
-                      >
-                        <option value="" disabled>
-                          SELECT TIME
-                        </option>
-                        {TIME_SLOTS.map((slot) => (
-                          <option
-                            key={slot}
-                            value={slot}
-                            className="text-slate-800"
-                          >
-                            {slot}
-                          </option>
-                        ))}
-                      </select>
-                      <ChevronDown className="pointer-events-none absolute right-5 h-4 w-4 text-[#9CA3AF]" />
-                    </div>
+                    <CustomSelect
+                      name="time"
+                      required
+                      ariaLabel="Select Time"
+                      value={form.time}
+                      onChange={handleChange}
+                      options={TIME_SLOTS}
+                      placeholder="SELECT TIME"
+                      icon={Clock}
+                    />
                   </div>
 
                   {/* Submit Button */}
@@ -322,12 +282,12 @@ export default function AppointmentSection() {
                 delay: 0.15,
                 ease: [0.22, 1, 0.36, 1],
               }}
-              className="hidden items-end justify-end lg:col-span-5 lg:flex lg:-mb-16"
+              className="pointer-events-none hidden items-end justify-end lg:col-span-5 lg:flex lg:-mt-28 lg:-mb-16 xl:-mt-32"
             >
               <img
-                src="https://images.unsplash.com/photo-1588776813677-77aaf5595b83?auto=format&fit=crop&w=800&q=85"
-                alt="Dentist gloved hand holding stainless steel dental instruments"
-                className="max-h-[500px] w-auto rounded-2xl object-contain mix-blend-multiply"
+                src="/Dr.%20Javeed%20Professional%20Doctor%20Portrait.png"
+                alt="Dr. Sk.Javeed — Babu Dental Clinic"
+                className="h-[580px] w-full object-contain object-bottom xl:h-[640px]"
               />
             </motion.div>
           </div>

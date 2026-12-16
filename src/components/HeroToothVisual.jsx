@@ -1,12 +1,12 @@
 export default function HeroToothVisual() {
   return (
     <div className="relative flex items-end justify-center select-none">
-      <div className="relative w-[215px] max-w-full sm:w-[440px] lg:w-[680px] lg:shrink-0 xl:w-[760px]">
+      <div className="relative w-[220px] max-w-full sm:w-[360px] lg:w-[540px] lg:shrink-0 xl:w-[600px]">
         <img
-          src="/Friendly%20Dentist%20with%20Dental%20Tools.png"
-          alt="Friendly dentist with dental tools"
+          src="/Professional%20Dentist%20Portrait%20Cutout.png"
+          alt="Professional dentist portrait"
           draggable={false}
-          className="relative z-10 h-auto w-full object-contain lg:max-w-none"
+          className="relative z-10 h-auto max-h-[300px] w-full object-contain object-bottom sm:max-h-[400px] lg:max-h-[500px] xl:max-h-[550px]"
         />
       </div>
     </div>

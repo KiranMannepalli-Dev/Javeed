@@ -3,10 +3,10 @@ import { motion } from "framer-motion";
 
 const TEAM_MEMBERS = [
   {
-    id: "andru",
-    name: "Dr. Andru",
-    role: "Endodontist",
-    image: "/images/confident-dentist.png",
+    id: "javeed",
+    name: "Dr. Sk.Javeed",
+    role: "Implantologist",
+    image: "/Professional%20Dentist%20Portrait%20Cutout.png",
   },
   {
     id: "amily",
@@ -19,18 +19,6 @@ const TEAM_MEMBERS = [
     name: "Dr. Howard",
     role: "Oral Pathologist",
     image: "/images/confident-dentist.png",
-  },
-  {
-    id: "mike",
-    name: "Dr. Mike",
-    role: "Periodontist",
-    image: "/images/confident-dentist.png",
-  },
-  {
-    id: "elena",
-    name: "Dr. Elena",
-    role: "Prosthodontist",
-    image: "/images/confident-smiling-dentist.png",
   },
 ];
 
@@ -97,10 +85,10 @@ export default function TeamSection() {
       </div>
 
       {/* Doctor Spotlight Cards Track */}
-      <div className="mx-auto mt-3 max-w-[1440px] pl-5 sm:mt-8 sm:pl-8 lg:pl-12">
+      <div className="mx-auto mt-3 max-w-[1440px] pl-5 sm:mt-8 sm:px-8 lg:px-12">
         <div
           ref={trackRef}
-          className="flex snap-x snap-mandatory items-end gap-5 overflow-x-auto pt-16 pr-8 pb-2 [scrollbar-width:none] sm:gap-6 sm:pt-20 sm:pb-4 [&::-webkit-scrollbar]:hidden"
+          className="flex snap-x snap-mandatory items-end gap-5 overflow-x-auto pt-16 pr-8 pb-2 [scrollbar-width:none] sm:justify-center sm:gap-6 sm:pt-20 sm:pr-0 sm:pb-4 [&::-webkit-scrollbar]:hidden"
         >
           {TEAM_MEMBERS.map((member, idx) => {
             const isActive = idx === activeIndex;
@@ -128,10 +116,10 @@ export default function TeamSection() {
                   <motion.div
                     animate={{
                       scale: 1,
-                      y: isActive ? -6 : 0,
+                      y: 0,
                     }}
                     transition={{ type: "spring", stiffness: 260, damping: 24 }}
-                    className="h-[205px] w-[168px] shrink-0 overflow-hidden rounded-b-[20px] sm:h-[310px] sm:w-[260px]"
+                    className="h-[205px] w-[168px] shrink-0 overflow-hidden rounded-b-xl sm:h-[310px] sm:w-[260px]"
                   >
                     <img
                       src={member.image}

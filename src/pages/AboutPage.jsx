@@ -210,11 +210,11 @@ export default function AboutPage({ onBookClick }) {
             transition={{ duration: 0.6 }}
             className="grid grid-cols-1 items-center gap-4 rounded-xl bg-gradient-to-r from-[#D8ECFF] via-[#EDF6FF] to-[#FAF7F0] p-4 sm:gap-8 sm:p-10 lg:grid-cols-12"
           >
-            <div className="overflow-hidden rounded-xl bg-white shadow-sm lg:col-span-5">
+            <div className="flex items-end justify-center overflow-hidden rounded-xl bg-white pt-3 shadow-sm lg:col-span-5">
               <img
-                src="/images/about-consultation-suite.webp"
-                alt="Dr. Sk.Javeed — BDS., M.s. Implantology(Italy), FGCOI(Europe), FAAD(Germany)"
-                className="h-[190px] w-full object-cover sm:h-[360px]"
+                src="/Professional%20Dentist%20Portrait%20Cutout.png"
+                alt="Dr. Sk.Javeed — BDS, M.S Implantology(Italy) · FGCOI(Europe) FAAD(Germany)"
+                className="h-[190px] w-full object-contain object-bottom sm:h-[360px]"
               />
             </div>
 
@@ -226,7 +226,7 @@ export default function AboutPage({ onBookClick }) {
                 Dr. Sk.Javeed
               </h2>
               <p className="mt-0.5 text-sm font-semibold leading-snug text-[#2563EB] sm:mt-1 sm:text-base">
-                BDS., M.s. Implantology(Italy)
+                BDS, M.S Implantology(Italy)
                 <br />
                 FGCOI(Europe) FAAD(Germany)
               </p>

@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
-import { Send, X } from "lucide-react";
+import { Phone, Send, X } from "lucide-react";
 
 function WhatsAppLogo({ className = "h-7 w-7" }) {
   return (
@@ -99,6 +99,18 @@ export default function WhatsAppButton() {
           </motion.div>
         )}
       </AnimatePresence>
+
+      {/* Floating Call Button */}
+      <motion.a
+        href={`tel:+${WHATSAPP_NUMBER}`}
+        aria-label="Call BABU Dental Clinic (+91 95155 48719)"
+        title="Call +91 95155 48719"
+        whileHover={{ scale: 1.08 }}
+        whileTap={{ scale: 0.95 }}
+        className="flex h-14 w-14 items-center justify-center rounded-full bg-[#2563EB] text-white shadow-[0_10px_28px_rgba(37,99,235,0.4)] transition-colors hover:bg-[#1D4ED8]"
+      >
+        <Phone className="h-6 w-6" />
+      </motion.a>
 
       {/* Floating WhatsApp Trigger Button */}
       <motion.button

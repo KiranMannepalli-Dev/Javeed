@@ -54,7 +54,7 @@ const SOCIALS = [
   {
     name: "Facebook",
     short: "f",
-    href: "https://www.facebook.com/people/Babu-Dental-Clinic-Kandukur/",
+    href: "https://www.facebook.com/profile.php?id=61597353837858",
   },
   {
     name: "Instagram",
@@ -151,13 +151,13 @@ export default function FooterSection({ onSelectTreatment, onOpenLegal }) {
               <h3 className="text-[13px] font-semibold text-[#111827] sm:text-[14px]">
                 Available Treatments
               </h3>
-              <ul className="mt-2.5 space-y-1.5 text-xs text-[#374151] sm:mt-3 sm:space-y-2 sm:text-[13px]">
+              <ul className="mt-2.5 flex flex-col gap-2 text-xs text-[#374151] sm:mt-3 sm:gap-2.5 sm:text-[13px]">
                 {TREATMENT_LINKS.map((item) => (
-                  <li key={item.label}>
+                  <li key={item.label} className="leading-5">
                     <button
                       type="button"
                       onClick={() => onSelectTreatment?.(item.treatment)}
-                      className="cursor-pointer transition-colors hover:text-[#DF4D1B]"
+                      className="inline-flex cursor-pointer items-center text-left leading-5 transition-colors hover:text-[#DF4D1B]"
                     >
                       {item.label}
                     </button>
@@ -171,21 +171,21 @@ export default function FooterSection({ onSelectTreatment, onOpenLegal }) {
               <h3 className="text-[13px] font-semibold text-[#111827] sm:text-[14px]">
                 Other
               </h3>
-              <ul className="mt-2.5 space-y-1.5 text-xs text-[#374151] sm:mt-3 sm:space-y-2 sm:text-[13px]">
+              <ul className="mt-2.5 flex flex-col gap-2 text-xs text-[#374151] sm:mt-3 sm:gap-2.5 sm:text-[13px]">
                 {OTHER_LINKS.map((link) => (
-                  <li key={link.label}>
+                  <li key={link.label} className="leading-5">
                     {link.legal ? (
                       <button
                         type="button"
                         onClick={() => onOpenLegal?.(link.legal)}
-                        className="cursor-pointer text-left transition-colors hover:text-[#DF4D1B]"
+                        className="inline-flex cursor-pointer items-center text-left leading-5 whitespace-nowrap transition-colors hover:text-[#DF4D1B]"
                       >
                         {link.label}
                       </button>
                     ) : (
                       <Link
                         to={link.to}
-                        className="transition-colors hover:text-[#DF4D1B]"
+                        className="inline-flex items-center text-left leading-5 whitespace-nowrap transition-colors hover:text-[#DF4D1B]"
                       >
                         {link.label}
                       </Link>

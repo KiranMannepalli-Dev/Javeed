@@ -3,6 +3,17 @@ import { motion, AnimatePresence } from "framer-motion";
 import { X, Calendar, Clock, CheckCircle2, Loader2 } from "lucide-react";
 import { submitToGoogleSheets } from "../config/sheets";
 import { useToast } from "../hooks/useToast";
+import CustomSelect from "./CustomSelect";
+
+const TIME_SLOTS = [
+  "09:30 AM",
+  "10:30 AM",
+  "11:00 AM",
+  "01:00 PM",
+  "04:00 PM",
+  "06:30 PM",
+  "08:00 PM",
+];
 
 const TREATMENTS = [
   "General Dental Checkup",
@@ -186,18 +197,14 @@ export default function BookingModal({
                       <label className="mb-1 block text-xs font-semibold text-slate-700">
                         Treatment
                       </label>
-                      <select
+                      <CustomSelect
                         name="treatment"
+                        variant="modal"
                         value={form.treatment}
                         onChange={handleChange}
-                        className="w-full rounded-xl border border-slate-200 bg-white px-3.5 py-2.5 text-sm outline-none transition focus:border-[#56ACF7] focus:ring-2 focus:ring-[#56ACF7]/20"
-                      >
-                        {TREATMENTS.map((t) => (
-                          <option key={t} value={t}>
-                            {t}
-                          </option>
-                        ))}
-                      </select>
+                        options={TREATMENTS}
+                        placeholder="Select Treatment"
+                      />
                     </div>
                   </div>
 
@@ -221,19 +228,14 @@ export default function BookingModal({
                         <Clock className="h-3.5 w-3.5 text-[#F8020C]" />
                         Preferred Time
                       </label>
-                      <select
+                      <CustomSelect
                         name="time"
+                        variant="modal"
                         value={form.time}
                         onChange={handleChange}
-                        className="w-full rounded-xl border border-slate-200 bg-white px-3.5 py-2.5 text-sm outline-none transition focus:border-[#56ACF7] focus:ring-2 focus:ring-[#56ACF7]/20"
-                      >
-                        <option>09:30 AM</option>
-                        <option>11:00 AM</option>
-                        <option>01:00 PM</option>
-                        <option>04:00 PM</option>
-                        <option>06:30 PM</option>
-                        <option>08:00 PM</option>
-                      </select>
+                        options={TIME_SLOTS}
+                        placeholder="Select Time"
+                      />
                     </div>
                   </div>
 

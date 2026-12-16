@@ -5,10 +5,10 @@ import {
   Mail,
   MapPin,
   Clock,
-  ChevronDown,
   CheckCircle2,
   Loader2,
 } from "lucide-react";
+import CustomSelect from "../components/CustomSelect";
 import { submitToGoogleSheets } from "../config/sheets";
 import { useToast } from "../hooks/useToast";
 
@@ -254,38 +254,22 @@ export default function ContactPage({ onBookClick }) {
                       placeholder="EMAIL ID"
                       className="w-full rounded-full bg-white px-4 py-3 text-[11px] font-medium tracking-wide text-slate-800 placeholder:text-[#9CA3AF] shadow-[0_2px_10px_rgba(0,0,0,0.02)] outline-none transition focus:ring-2 focus:ring-[#56ACF7]/40 sm:px-6 sm:py-4 sm:text-[13px]"
                     />
-                    <div className="relative">
-                      <select
-                        name="subject"
-                        value={form.subject}
-                        onChange={handleChange}
-                        className="w-full cursor-pointer appearance-none rounded-full bg-white px-4 py-3 pr-9 text-[11px] font-medium tracking-wide text-slate-800 shadow-[0_2px_10px_rgba(0,0,0,0.02)] outline-none transition focus:ring-2 focus:ring-[#56ACF7]/40 sm:px-6 sm:py-4 sm:pr-12 sm:text-[13px]"
-                      >
-                        {ENQUIRY_SUBJECTS.map((sub) => (
-                          <option key={sub} value={sub}>
-                            {sub}
-                          </option>
-                        ))}
-                      </select>
-                      <ChevronDown className="pointer-events-none absolute top-1/2 right-4 h-3.5 w-3.5 -translate-y-1/2 text-[#9CA3AF] sm:right-5 sm:h-4 sm:w-4" />
-                    </div>
+                    <CustomSelect
+                      name="subject"
+                      value={form.subject}
+                      onChange={handleChange}
+                      options={ENQUIRY_SUBJECTS}
+                      placeholder="Select Subject"
+                    />
                   </div>
 
-                  <div className="relative">
-                    <select
-                      name="clinic"
-                      value={form.clinic}
-                      onChange={handleChange}
-                      className="w-full cursor-pointer appearance-none rounded-full bg-white px-4 py-3 pr-10 text-[11px] font-medium tracking-wide text-slate-800 shadow-[0_2px_10px_rgba(0,0,0,0.02)] outline-none transition focus:ring-2 focus:ring-[#56ACF7]/40 sm:px-6 sm:py-4 sm:pr-12 sm:text-[13px]"
-                    >
-                      {CLINICS.map((c) => (
-                        <option key={c} value={c}>
-                          {c}
-                        </option>
-                      ))}
-                    </select>
-                    <ChevronDown className="pointer-events-none absolute top-1/2 right-4 h-3.5 w-3.5 -translate-y-1/2 text-[#9CA3AF] sm:right-5 sm:h-4 sm:w-4" />
-                  </div>
+                  <CustomSelect
+                    name="clinic"
+                    value={form.clinic}
+                    onChange={handleChange}
+                    options={CLINICS}
+                    placeholder="Select Clinic"
+                  />
 
                   <textarea
                     name="message"
