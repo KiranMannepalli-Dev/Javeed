@@ -10,7 +10,7 @@ const TEAM_MEMBERS = [
   },
   {
     id: "afreen",
-    name: "Md.Afreen farhat",
+    name: "Dr. Md.Afreen farhat",
     role: "BDS",
     image: "/Smiling%20Hijabi%20Dental%20Doctor%20Portrait.png",
   },
