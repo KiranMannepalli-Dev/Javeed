@@ -20,6 +20,12 @@ const TEAM_MEMBERS = [
     role: "Orthodontist",
     image: "/Professional%20Orthodontist%20Portrait.png",
   },
+  {
+    id: "jockson",
+    name: "Dr. Tamanampalli Jockson",
+    role: "Periodontics & Implantology",
+    image: "/Confident%20Dentist%20in%20Lab%20Coat.png",
+  },
 ];
 
 export default function TeamSection() {
@@ -88,7 +94,7 @@ export default function TeamSection() {
       <div className="mx-auto mt-3 max-w-[1440px] pl-5 sm:mt-8 sm:px-8 lg:px-12">
         <div
           ref={trackRef}
-          className="flex snap-x snap-mandatory items-end gap-5 overflow-x-auto pt-16 pr-8 pb-2 [scrollbar-width:none] sm:justify-center sm:gap-6 sm:pt-20 sm:pr-0 sm:pb-4 [&::-webkit-scrollbar]:hidden"
+          className="flex snap-x snap-mandatory items-end gap-5 overflow-x-auto pt-16 pr-8 pb-2 [scrollbar-width:none] sm:gap-6 sm:pt-20 sm:pr-0 sm:pb-4 xl:justify-center [&::-webkit-scrollbar]:hidden"
         >
           {TEAM_MEMBERS.map((member, idx) => {
             const isActive = idx === activeIndex;
