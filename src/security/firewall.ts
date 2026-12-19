@@ -61,8 +61,12 @@ const SUSPICIOUS_PATTERNS: RegExp[] = [
  */
 export function sanitizeText(input: unknown, maxLength = 300): string {
   if (input === null || input === undefined) return "";
-  return String(input)
-    .replace(/[\u0000-\u001F\u007F]/g, " ")
+  const withoutControls = Array.from(String(input), (ch) => {
+    const code = ch.charCodeAt(0);
+    return code < 32 || code === 127 ? " " : ch;
+  }).join("");
+
+  return withoutControls
     .replace(/<[^>]*>/g, "")
     .replace(/\s+/g, " ")
     .trim()
