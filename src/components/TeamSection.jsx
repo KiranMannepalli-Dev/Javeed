@@ -5,7 +5,7 @@ const TEAM_MEMBERS = [
   {
     id: "javeed",
     name: "Dr. Sk.Javeed",
-    role: "Implantologist",
+    role: "MS Implantologist",
     image: "/Professional%20Dentist%20Portrait%20Cutout.png",
   },
   {
@@ -17,13 +17,13 @@ const TEAM_MEMBERS = [
   {
     id: "venkatesh",
     name: "Dr. Nettem Venkatesh",
-    role: "Orthodontist",
+    role: "MDS · Orthodontist",
     image: "/Professional%20Orthodontist%20Portrait.png",
   },
   {
     id: "jockson",
     name: "Dr. Tamanampalli Jockson",
-    role: "Periodontics & Implantology",
+    role: "MDS · Periodontics & Implantology",
     image: "/Confident%20Dentist%20in%20Lab%20Coat.png",
   },
   {

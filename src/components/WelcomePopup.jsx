@@ -76,8 +76,8 @@ export default function WelcomePopup({ onBookClick, canOpen = true }) {
             </h2>
 
             <p className="mt-2 text-sm leading-relaxed text-[#374151]">
-              Led by <span className="font-semibold">Dr. SK. Javeed</span> (BDS
-              &amp; Implantologist) with 20+ years of clinical excellence.
+              Led by <span className="font-semibold">Dr. Sk.Javeed</span> (BDS
+              &amp; MS Implantology) with 20+ years of clinical excellence.
             </p>
 
             <div className="mt-5 space-y-2.5 rounded-xl bg-white/90 p-4 text-[13px] text-[#111827] shadow-2xs">
